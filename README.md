@@ -26,10 +26,3 @@ This portfolio showcases my skills, projects, and contact information as I conti
 ## Project Status
 
 Currently in development. Responsive design and interactive JavaScript features will be added in the next stages.
-
-## Getting Started
-
-Clone the repository:
-
-```bash
-git clone https://github.com/dan-g-dev/portfolio.git
