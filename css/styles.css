@@ -1,3 +1,34 @@
+/* --------theme variables start------ */
+
+:root {
+  --background-color: #fff;
+  --text-color: #222;
+  --header-color: #111827;
+  --section-border: #ddd;
+  --link-color: #1f2b44;
+  --card-background: #fff;
+  --input-background: #fff;
+  --input-border: #aaa;
+  --button-color: #111827;
+  --button-text: #fff;
+}
+
+[data-theme="dark"] {
+  --background-color: #080b12;
+  --text-color: #e5e7eb;
+  --header-color: #0d111c;
+  --section-border: #1f2937;
+  --link-color: #60a5fa;
+  --card-background: #0d121d;
+  --input-background: #0d121d;
+  --input-border: #263246;
+  --button-color: #2563eb;
+  --button-text: #fff;
+}
+
+/* --------theme variables end-------- */
+
+
 * {
   margin: 0;
   padding: 0;
@@ -7,8 +38,8 @@
 body {
   font-family: Arial, sans-serif;
   line-height: 1.6;
-  color: #222;
-  background-color: #fff;
+  color: var(--text-color);
+  background-color: var(--background-color);
 }
 
 main {
@@ -18,8 +49,7 @@ main {
 }
 
 a {
-  color: #1f2b44;
-  text-decoration: none;
+  color: var(--link-color);
 }
 
 a:hover {
@@ -30,7 +60,7 @@ a:hover {
 
 header {
   padding: 20px;
-  background-color: #111827;
+  background-color: var(--header-color);
   color: #fff;
 }
 
@@ -56,11 +86,29 @@ nav a {
 
 /* --------header end--------- */
 
+/* --------theme button start------ */
+
+#theme-toggle {
+  margin-top: 15px;
+  padding: 8px 14px;
+  border: 1px solid #60a5fa;
+  background-color: transparent;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+#theme-toggle:hover {
+  background-color: #2563eb;
+}
+
+/* --------theme button end-------- */
+
 /* -------sec start--------- */
 
 section {
   padding: 60px 0;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--section-border);
 }
 
 section h2 {
@@ -120,7 +168,8 @@ section p {
 #projects article {
   padding: 20px;
   margin-bottom: 20px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--section-border);
+  background-color: var(--card-background);
 }
 
 #projects article h3 {
@@ -149,16 +198,19 @@ section p {
   width: 100%;
   padding: 10px;
   font: inherit;
-  border: 1px solid #aaa;
+  border: 1px solid var(--input-border);
+  background-color: var(--input-background);
+  color: var(--text-color);
 }
 
 #contact button {
   padding: 10px 20px;
   border: none;
-  background-color: #111827;
-  color: #fff;
+  background-color: var(--button-color);
+  color: var(--button-text);
   cursor: pointer;
 }
+
 /* ---- contact end----- */
 
 /* ---- footer start ---*/
@@ -166,8 +218,8 @@ section p {
 footer {
   padding: 30px 20px;
   text-align: center;
-  background-color: #111827;
-  color: #fff;
+  background-color: var(--header-color);
+  color: var(--button-text);
 }
 
 footer p {
