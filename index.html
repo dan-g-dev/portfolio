@@ -10,7 +10,17 @@
 
     <header>
         <h2>Daniel Girma</h2>
-        <nav>
+
+        <button
+            id="menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="main-nav">
+            ☰
+        </button>
+
+        <nav id="main-nav">
             <ul>
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
@@ -20,11 +30,11 @@
         </nav>
 
         <button
-        id="theme-toggle"
-        type="button"
-        aria-label="Switch to light theme"
-        aria-pressed="false">
-        ☀️ Light
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light theme"
+            aria-pressed="false">
+            ☀️ Light
         </button>
     </header>
 
@@ -189,5 +199,7 @@
     </footer>
 
     <script src="js/theme.js"></script>
+    <script src="js/menu.js"></script>
+    
 </body>
 </html>
