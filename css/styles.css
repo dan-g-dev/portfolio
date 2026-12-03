@@ -238,7 +238,34 @@ section p {
 }
 /* -------projects end-- */
 
+/* --------form validation start------ */
+
+.form-error {
+  min-height: 24px;
+  margin-top: 5px;
+  margin-bottom: 0;
+  color: #dc2626;
+  font-size: 0.9rem;
+}
+
+.form-success {
+  margin-top: 15px;
+  color: #16a34a;
+}
+
+.form-invalid {
+  border-color: #dc2626 !important;
+}
+
+.form-valid {
+  border-color: #16a34a !important;
+}
+
+/* --------form validation end-------- */
+
+
 /* ---- contact start----- */
+
 
 #contact form {
   max-width: 600px;
