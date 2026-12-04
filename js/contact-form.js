@@ -67,18 +67,53 @@ nameInput.addEventListener("input", validateName);
 emailInput.addEventListener("input", validateEmail);
 messageInput.addEventListener("input", validateMessage);
 
-contactForm.addEventListener("submit", (event) => {
+contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const nameValid = validateName();
     const emailValid = validateEmail();
     const messageValid = validateMessage();
 
-    if (nameValid && emailValid && messageValid) {
-        formStatus.textContent = "Form is valid.";
-        formStatus.className = "form-success";
-    } else {
+    if (!nameValid || !emailValid || !messageValid) {
         formStatus.textContent = "Please correct the errors above.";
+        formStatus.className = "form-error";
+        return;
+    }
+
+    formStatus.textContent = "Sending...";
+    formStatus.className = "";
+
+    const formData = new FormData(contactForm);
+
+    try {
+        const response = await fetch(
+            "https://formspree.io/f/mbgyreod",
+            {
+                method: "POST",
+                body: formData,
+                headers: {
+                    Accept: "application/json"
+                }
+            }
+        );
+
+        if (response.ok) {
+            formStatus.textContent =
+                "Message sent successfully!";
+            formStatus.className = "form-success";
+            contactForm.reset();
+
+            nameInput.classList.remove("form-valid");
+            emailInput.classList.remove("form-valid");
+            messageInput.classList.remove("form-valid");
+        } else {
+            formStatus.textContent =
+                "Something went wrong. Please try again.";
+            formStatus.className = "form-error";
+        }
+    } catch (error) {
+        formStatus.textContent =
+            "Unable to send your message. Please try again.";
         formStatus.className = "form-error";
     }
 });
