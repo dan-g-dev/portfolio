@@ -1,3 +1,4 @@
+import { fetchJson } from "./api.js";
 const githubUsername = "dan-g-dev";
 
 const githubRepos = document.querySelector("#github-repos");
@@ -5,15 +6,8 @@ const githubStatus = document.querySelector("#github-status");
 
 async function loadGithubRepos() {
     try {
-        const response = await fetch(
-            `https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=6`
-        );
-
-        if (!response.ok) {
-            throw new Error("Failed to load repositories.");
-        }
-
-        const repos = await response.json();
+        const repos = await fetchJson(
+        `https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=6`);
 
         githubStatus.remove();
 

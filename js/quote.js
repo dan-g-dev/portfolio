@@ -1,3 +1,4 @@
+import { fetchJson } from "./api.js";
 const quoteText = document.querySelector("#quote-text");
 const quoteAuthor = document.querySelector("#quote-author");
 const quoteButton = document.querySelector("#new-quote");
@@ -7,17 +8,13 @@ async function getQuote() {
   quoteAuthor.textContent = "";
 
   try {
-    const response = await fetch("https://dummyjson.com/quotes/random");
-
-    if (!response.ok) {
-      throw new Error("Failed to fetch quote.");
-    }
-
-    const quote = await response.json();
+    const quote = await fetchJson(
+    "https://dummyjson.com/quotes/random"
+      );
 
     quoteText.textContent = `"${quote.quote}"`;
     quoteAuthor.textContent = `— ${quote.author}`;
-  } catch (error) {
+    } catch (error) {
     quoteText.textContent = "Unable to load a quote. Please try again.";
     quoteAuthor.textContent = "";
   }
