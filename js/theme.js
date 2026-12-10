@@ -15,29 +15,21 @@ if (savedTheme) {
 }
 
 function updateThemeButton() {
-    const currentTheme =
-        document.documentElement.getAttribute("data-theme");
+    const currentTheme = document.documentElement.getAttribute("data-theme");
 
     if (currentTheme === "dark") {
         themeToggle.textContent = "☀️ Light";
-        themeToggle.setAttribute(
-            "aria-label",
-            "Switch to light theme"
-        );
+        themeToggle.setAttribute("aria-label", "Switch to light theme");
         themeToggle.setAttribute("aria-pressed", "true");
     } else {
         themeToggle.textContent = "🌙 Dark";
-        themeToggle.setAttribute(
-            "aria-label",
-            "Switch to dark theme"
-        );
+        themeToggle.setAttribute("aria-label", "Switch to dark theme");
         themeToggle.setAttribute("aria-pressed", "false");
     }
 }
 
 themeToggle.addEventListener("click", () => {
-    const currentTheme =
-        document.documentElement.getAttribute("data-theme");
+    const currentTheme = document.documentElement.getAttribute("data-theme");
 
     const newTheme = currentTheme === "dark" ? "light" : "dark";
 

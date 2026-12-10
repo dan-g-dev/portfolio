@@ -86,20 +86,16 @@ contactForm.addEventListener("submit", async (event) => {
     const formData = new FormData(contactForm);
 
     try {
-        const response = await fetch(
-            "https://formspree.io/f/mbgyreod",
-            {
-                method: "POST",
-                body: formData,
-                headers: {
-                    Accept: "application/json"
-                }
-            }
-        );
+        const response = await fetch("https://formspree.io/f/mbgyreod", {
+            method: "POST",
+            body: formData,
+            headers: {
+                Accept: "application/json",
+            },
+        });
 
         if (response.ok) {
-            formStatus.textContent =
-                "Message sent successfully!";
+            formStatus.textContent = "Message sent successfully!";
             formStatus.className = "form-success";
             contactForm.reset();
 
@@ -107,11 +103,10 @@ contactForm.addEventListener("submit", async (event) => {
             emailInput.classList.remove("form-valid");
             messageInput.classList.remove("form-valid");
         } else {
-            formStatus.textContent =
-                "Something went wrong. Please try again.";
+            formStatus.textContent = "Something went wrong. Please try again.";
             formStatus.className = "form-error";
         }
-    } catch (error) {
+    } catch {
         formStatus.textContent =
             "Unable to send your message. Please try again.";
         formStatus.className = "form-error";
