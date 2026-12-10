@@ -7,13 +7,13 @@ const githubStatus = document.querySelector("#github-status");
 async function loadGithubRepos() {
     try {
         const repos = await fetchJson(
-        `https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=6`);
+            `https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=6`
+        );
 
         githubStatus.remove();
 
         if (repos.length === 0) {
-            githubRepos.innerHTML =
-                "<p>No repositories found.</p>";
+            githubRepos.innerHTML = "<p>No repositories found.</p>";
             return;
         }
 
@@ -33,7 +33,7 @@ async function loadGithubRepos() {
 
             githubRepos.appendChild(article);
         });
-    } catch (error) {
+    } catch {
         githubStatus.textContent =
             "Unable to load repositories. Please try again later.";
     }
