@@ -25,4 +25,4 @@ This portfolio showcases my skills, projects, and contact information as I conti
 
 ## Project Status
 
-Currently in development. Responsive design and interactive JavaScript features will be added in the next stages.
+The portfolio includes responsive design, interactive JavaScript features, API integrations, form handling, JavaScript modules, and development tooling.
